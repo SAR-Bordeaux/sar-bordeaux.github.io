@@ -49,7 +49,7 @@
       "url": "/formation-eeg-quantifie/",
       "icone": "/formation-eeg-quantifie/icon-192.png",
       "gestion": "Grégoire Cane",
-      "actif": false
+      "actif": true
     },
     {
       "id": "eer",
