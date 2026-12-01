@@ -1,5 +1,5 @@
 {
-  "_aide": "Pour ajouter une appli : copier un bloc ci-dessous, changer les champs. 'url' = nom du dépôt GitHub entre deux /. 'actif': false masque l'appli sans la supprimer. Appli hébergée ailleurs : mettre l'adresse complète (https://…) dans 'url' et 'icone', et 'gestion' = nom du responsable.",
+  "_aide": "Pour ajouter une appli : copier un bloc ci-dessous, changer les champs. 'url' = nom du dépôt GitHub entre deux /. 'actif': false masque l'appli sans la supprimer. Appli hébergée ailleurs : mettre l'adresse complète (https://…) dans 'url' et 'icone', et 'gestion' = nom du référent (affiché sur la tuile).",
   "apps": [
     {
       "id": "infectio-rea",
@@ -8,7 +8,8 @@
       "categorie": "Réanimation",
       "url": "/infectio-rea/",
       "icone": "/infectio-rea/icon-192.png",
-      "actif": true
+      "actif": true,
+      "gestion": "Ilies Mesli"
     },
     {
       "id": "nutrition-periop-rea",
@@ -17,7 +18,8 @@
       "categorie": "Anesthésie-réanimation",
       "url": "/nutrition-periop-rea/",
       "icone": "/nutrition-periop-rea/icon-192.png",
-      "actif": true
+      "actif": true,
+      "gestion": "Ilies Mesli"
     },
     {
       "id": "onco-chirurgie",
@@ -26,7 +28,8 @@
       "categorie": "Anesthésie",
       "url": "/onco-chirurgie/",
       "icone": "/onco-chirurgie/icon-192.png",
-      "actif": true
+      "actif": true,
+      "gestion": "Ilies Mesli"
     },
     {
       "id": "protocoles-nar",
