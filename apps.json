@@ -11,12 +11,12 @@
       "actif": true
     },
     {
-      "id": "nutrition-rea",
+      "id": "nutrition-periop-rea",
       "nom": "Nutrition périop & réa",
       "description": "Nutrition périopératoire et en réanimation : calculs et protocole",
       "categorie": "Anesthésie-réanimation",
-      "url": "/nutrition-rea/",
-      "icone": "/nutrition-rea/icon-192.png",
+      "url": "/nutrition-periop-rea/",
+      "icone": "/nutrition-periop-rea/icon-192.png",
       "actif": true
     },
     {
