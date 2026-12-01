@@ -1,0 +1,32 @@
+{
+  "_aide": "Pour ajouter une appli : copier un bloc ci-dessous, changer les champs. 'url' = nom du dépôt GitHub entre deux /. 'actif': false masque l'appli sans la supprimer.",
+  "apps": [
+    {
+      "id": "infectio-rea",
+      "nom": "Infectio Réa",
+      "description": "Anti-infectieux, germes, antibiogramme",
+      "categorie": "Réanimation",
+      "url": "/infectio-rea/",
+      "icone": "/infectio-rea/icon-192.png",
+      "actif": true
+    },
+    {
+      "id": "nutrition-nar",
+      "nom": "Nutrition NAR",
+      "description": "Protocole de nutrition en neuro-réanimation 2026",
+      "categorie": "Neuro-réanimation",
+      "url": "/nutrition-nar/",
+      "icone": "/nutrition-nar/icon-192.png",
+      "actif": true
+    },
+    {
+      "id": "onco-chirurgie",
+      "nom": "Anticancéreux et chirurgie",
+      "description": "Gestion périopératoire des traitements anticancéreux : délais d'arrêt et de reprise, bilan",
+      "categorie": "Anesthésie",
+      "url": "/onco-chirurgie/",
+      "icone": "/onco-chirurgie/icon-192.png",
+      "actif": true
+    }
+  ]
+}

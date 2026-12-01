@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SAR Bordeaux — Applications</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<meta name="theme-color" content="#13293D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SAR Bordeaux">
+<style>
+:root{--bg:#F4F6F8;--card:#fff;--ink:#13212B;--muted:#5B6873;--line:#DCE3E8;--pri:#13293D;--acc:#2F6FA8}
+@media (prefers-color-scheme:dark){:root{--bg:#0E151B;--card:#17212A;--ink:#E4EAEE;--muted:#9AA8B2;--line:#2A3742;--pri:#0A1622;--acc:#7DB3DE}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+header{background:var(--pri);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 22px) 20px 22px}
+header .in,main,footer{max-width:760px;margin:0 auto}
+header h1{margin:0;font-size:1.5rem;letter-spacing:-.01em}
+header p{margin:4px 0 0;opacity:.8;font-size:.95rem}
+main{padding:18px 16px 8px}
+.grid{display:grid;gap:12px;grid-template-columns:1fr}
+@media (min-width:560px){.grid{grid-template-columns:1fr 1fr}}
+a.app{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;color:inherit;text-decoration:none;min-height:84px;transition:transform .08s}
+a.app:active{transform:scale(.98)}
+a.app img{width:56px;height:56px;border-radius:13px;flex:none;background:var(--line)}
+a.app .t{font-weight:700;font-size:1.05rem}
+a.app .d{color:var(--muted);font-size:.88rem;margin-top:2px}
+a.app .c{display:inline-block;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--acc);margin-bottom:2px}
+.install{margin:18px 0 0;background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:12px 14px;font-size:.9rem;color:var(--muted)}
+.install b{color:var(--ink)}
+.msg{color:var(--muted);font-size:.85rem;margin:10px 2px}
+footer{padding:14px 18px calc(env(safe-area-inset-bottom,0px) + 22px);color:var(--muted);font-size:.78rem}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1>SAR Bordeaux</h1>
+  <p>Applications du service d'anesthésie-réanimation</p>
+</div></header>
+<main>
+  <div class="grid" id="grid" aria-live="polite"></div>
+  <p class="msg" id="msg" hidden></p>
+  <div class="install" id="install" hidden></div>
+</main>
+<footer>
+  Outils d'aide à la décision élaborés au sein du service. Ils ne remplacent ni le jugement clinique ni les protocoles institutionnels en vigueur. Ne saisir aucune donnée permettant d'identifier un patient.
+</footer>
+<script>
+// Liste de secours, utilisée seulement si apps.json ne peut pas être chargé.
+var SECOURS=[
+ {nom:"Infectio Réa",description:"Anti-infectieux, germes, antibiogramme",categorie:"Réanimation",url:"/infectio-rea/",icone:"/infectio-rea/icon-192.png",actif:true},
+ {nom:"Nutrition NAR",description:"Protocole de nutrition en neuro-réanimation 2026",categorie:"Neuro-réanimation",url:"/nutrition-nar/",icone:"/nutrition-nar/icon-192.png",actif:true},
+ {nom:"Anticancéreux et chirurgie",description:"Gestion périopératoire des traitements anticancéreux : délais d'arrêt et de reprise, bilan",categorie:"Anesthésie",url:"/onco-chirurgie/",icone:"/onco-chirurgie/icon-192.png",actif:true}
+];
+function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;}
+function render(apps){
+  var g=document.getElementById('grid'); g.textContent='';
+  apps.filter(function(a){return a.actif!==false;}).forEach(function(a){
+    var l=el('a','app'); l.href=a.url+(a.url.indexOf('?')<0?'?':'&')+'portail=1';
+    var i=el('img'); i.src=a.icone; i.alt=''; i.loading='lazy'; i.onerror=function(){this.style.visibility='hidden';};
+    var b=el('div'); if(a.categorie)b.appendChild(el('span','c',a.categorie));
+    b.appendChild(el('div','t',a.nom)); if(a.description)b.appendChild(el('div','d',a.description));
+    l.appendChild(i); l.appendChild(b); g.appendChild(l);
+  });
+}
+function charger(){
+  fetch('apps.json?ts='+Date.now(),{cache:'no-store'})
+   .then(function(r){if(!r.ok)throw 0;return r.json();})
+   .then(function(j){render(j.apps||[]);document.getElementById('msg').hidden=true;})
+   .catch(function(){render(SECOURS);var m=document.getElementById('msg');m.textContent='Liste hors ligne affichée (pas de connexion).';m.hidden=false;});
+}
+render(SECOURS); charger();
+// Recharge la liste quand on revient sur le portail (appli restée en arrière-plan)
+document.addEventListener('visibilitychange',function(){if(!document.hidden)charger();});
+window.addEventListener('pageshow',function(e){if(e.persisted)charger();});
+// Aide à l'installation (masquée si déjà installé)
+(function(){
+  var standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  if(standalone)return;
+  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var box=document.getElementById('install');
+  box.innerHTML=ios
+   ? '<b>Installer sur l’iPhone :</b> dans Safari, touchez <b>Partager</b> (carré avec flèche) puis <b>Sur l’écran d’accueil</b>.'
+   : '<b>Installer sur le téléphone :</b> dans Chrome, menu <b>⋮</b> puis <b>Ajouter à l’écran d’accueil</b> (ou <b>Installer l’application</b>).';
+  box.hidden=false;
+})();
+</script>
+</body>
+</html>
