@@ -48,7 +48,7 @@ footer{padding:14px 18px calc(env(safe-area-inset-bottom,0px) + 22px);color:var(
   <div class="install" id="install" hidden></div>
 </main>
 <footer>
-  Outils d'aide à la décision élaborés au sein du service. Ils ne remplacent ni le jugement clinique ni les protocoles institutionnels en vigueur. Ne saisir aucune donnée permettant d'identifier un patient.
+  Outils d'aide à la décision élaborés au sein du service. Ils ne remplacent ni le jugement clinique ni les protocoles institutionnels en vigueur. Ne saisir aucune donnée permettant d'identifier un patient.<br>Version 1.1 du 01/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a>
 </footer>
 <script>
 // Liste de secours, utilisée seulement si apps.json ne peut pas être chargé.
@@ -88,6 +88,27 @@ window.addEventListener('pageshow',function(e){if(e.persisted)charger();});
    ? '<b>Installer sur l’iPhone :</b> dans Safari, touchez <b>Partager</b> (carré avec flèche) puis <b>Sur l’écran d’accueil</b>.'
    : '<b>Installer sur le téléphone :</b> dans Chrome, menu <b>⋮</b> puis <b>Ajouter à l’écran d’accueil</b> (ou <b>Installer l’application</b>).';
   box.hidden=false;
+})();
+</script>
+<!-- Mise à jour : comparer APP_VERSION à version.json (à incrémenter ensemble à chaque publication) -->
+<script>
+(function(){
+  var APP_VERSION='1.1';
+  function recharger(v){ location.replace(location.pathname+'?v='+encodeURIComponent(v||Date.now())+location.hash); }
+  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('.sar-maj'); if(!a) return; e.preventDefault(); recharger(); });
+  function verifier(){
+    if(location.protocol==='file:') return;
+    try{ fetch('version.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){
+      if(!j||!j.v||j.v===APP_VERSION||document.getElementById('sar-updbar')) return;
+      var b=document.createElement('div'); b.id='sar-updbar';
+      b.style.cssText='position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:50;background:#13293D;color:#fff;border-radius:12px;padding:10px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 4px 16px rgba(0,0,0,.3);font:14px/1.3 system-ui,sans-serif';
+      var s=document.createElement('span'); s.textContent='Nouvelle version disponible'+(j.date?' (du '+j.date+')':'');
+      var k=document.createElement('button'); k.type='button'; k.textContent='Mettre à jour';
+      k.style.cssText='margin-left:auto;background:#fff;color:#13293D;border:0;border-radius:8px;padding:6px 10px;font:inherit;font-weight:700';
+      k.onclick=function(){recharger(j.v);}; b.appendChild(s); b.appendChild(k); document.body.appendChild(b);
+    }).catch(function(){}); }catch(e){}
+  }
+  verifier(); document.addEventListener('visibilitychange',function(){ if(!document.hidden) verifier(); });
 })();
 </script>
 </body>
