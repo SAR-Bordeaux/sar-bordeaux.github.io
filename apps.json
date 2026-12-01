@@ -11,12 +11,12 @@
       "actif": true
     },
     {
-      "id": "nutrition-nar",
-      "nom": "Nutrition NAR",
-      "description": "Protocole de nutrition en neuro-réanimation 2026",
-      "categorie": "Neuro-réanimation",
-      "url": "/nutrition-nar/",
-      "icone": "/nutrition-nar/icon-192.png",
+      "id": "nutrition-rea",
+      "nom": "Nutrition en réanimation",
+      "description": "Calculs et protocole de nutrition en réanimation",
+      "categorie": "Réanimation",
+      "url": "/nutrition-rea/",
+      "icone": "/nutrition-rea/icon-192.png",
       "actif": true
     },
     {
