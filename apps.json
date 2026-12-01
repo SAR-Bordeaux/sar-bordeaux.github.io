@@ -42,6 +42,16 @@
       "actif": true
     },
     {
+      "id": "formation-eeg-quantifie",
+      "nom": "Formation qEEG",
+      "description": "EEG quantifié en neuro-réanimation et Persyst : cours, pas-à-pas et exercices",
+      "categorie": "Neuro-réanimation",
+      "url": "/formation-eeg-quantifie/",
+      "icone": "/formation-eeg-quantifie/icon-192.png",
+      "gestion": "Grégoire Cane",
+      "actif": false
+    },
+    {
       "id": "eer",
       "nom": "EER",
       "description": "Prescription et guide d'épuration extra-rénale",
