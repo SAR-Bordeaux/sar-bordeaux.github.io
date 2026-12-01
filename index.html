@@ -31,6 +31,8 @@ a.app img{width:56px;height:56px;border-radius:13px;flex:none;background:var(--l
 a.app .t{font-weight:700;font-size:1.05rem}
 a.app .d{color:var(--muted);font-size:.88rem;margin-top:2px}
 a.app .g{color:var(--muted);font-size:.75rem;margin-top:3px;font-style:italic}
+.beta{display:inline-block;margin-left:8px;background:#b3261e;color:#fff;font-size:.68rem;font-weight:700;border-radius:6px;padding:2px 7px;vertical-align:1px}
+a.app.is-beta{border-color:#e7a29b}
 a.app .c{display:inline-block;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--acc);margin-bottom:2px}
 .install{margin:18px 0 0;background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:12px 14px;font-size:.9rem;color:var(--muted)}
 .install b{color:var(--ink)}
@@ -49,7 +51,7 @@ footer{padding:14px 18px calc(env(safe-area-inset-bottom,0px) + 22px);color:var(
   <div class="install" id="install" hidden></div>
 </main>
 <footer>
-  Outils d'aide à la décision élaborés au sein du service. Ils ne remplacent ni le jugement clinique ni les protocoles institutionnels en vigueur. Ne saisir aucune donnée permettant d'identifier un patient.<br>Version 1.5 du 01/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a>
+  Outils d'aide à la décision élaborés au sein du service. Ils ne remplacent ni le jugement clinique ni les protocoles institutionnels en vigueur. Ne saisir aucune donnée permettant d'identifier un patient.<br>Version 1.6 du 01/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a>
 </footer>
 <script>
 // Liste de secours, utilisée seulement si apps.json ne peut pas être chargé.
@@ -57,15 +59,16 @@ var SECOURS=[
  {nom:"Infectio Réa",description:"Anti-infectieux, germes, antibiogramme",categorie:"Réanimation",url:"/infectio-rea/",icone:"/infectio-rea/icon-192.png",gestion:"Ilies Mesli",actif:true},
  {nom:"Nutrition périop & réa",description:"Nutrition périopératoire et en réanimation : calculs et protocole",categorie:"Anesthésie-réanimation",url:"/nutrition-periop-rea/",icone:"/nutrition-periop-rea/icon-192.png",gestion:"Ilies Mesli",actif:true},
  {nom:"Anticancéreux et chirurgie",description:"Gestion périopératoire des traitements anticancéreux : délais d'arrêt et de reprise, bilan",categorie:"Anesthésie",url:"/onco-chirurgie/",icone:"/onco-chirurgie/icon-192.png",gestion:"Ilies Mesli",actif:true},
- {nom:"Protocoles NAR",description:"Protocoles médicaux de neuro-anesthésie-réanimation",categorie:"Neuro-réanimation",url:"/protocoles-nar/",icone:"/protocoles-nar/icone-192.png",gestion:"Grégoire Cane",actif:true}
+ {nom:"Protocoles NAR",description:"Protocoles médicaux de neuro-anesthésie-réanimation",categorie:"Neuro-réanimation",url:"/protocoles-nar/",icone:"/protocoles-nar/icone-192.png",gestion:"Grégoire Cane",actif:true},
+ {nom:"EER",description:"Prescription et guide d'épuration extra-rénale",categorie:"Réanimation",url:"/eer/",icone:"/eer/icon-192.png",gestion:"Ilies Mesli",beta:true,actif:true}
 ];
 function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;}
 function render(apps){
   var g=document.getElementById('grid'); g.textContent='';
-  apps.filter(function(a){return a.actif!==false;}).forEach(function(a){
+  apps.filter(function(a){return a.actif!==false;}).sort(function(x,y){return (x.beta?1:0)-(y.beta?1:0);}).forEach(function(a){
     var ext=/^https?:/.test(a.url); var l=el('a','app'); l.href=ext?a.url:a.url+(a.url.indexOf('?')<0?'?':'&')+'portail=1'; if(ext) l.rel='noopener';
     var i=el('img'); i.src=a.icone; i.alt=''; i.loading='lazy'; i.onerror=function(){this.style.visibility='hidden';};
-    var b=el('div'); if(a.categorie)b.appendChild(el('span','c',a.categorie));
+    var b=el('div'); if(a.categorie)b.appendChild(el('span','c',a.categorie)); if(a.beta){var bt=el('span','beta','BÊTA – ne pas utiliser');b.appendChild(bt);l.classList.add('is-beta');}
     b.appendChild(el('div','t',a.nom)); if(a.description)b.appendChild(el('div','d',a.description)); if(a.gestion)b.appendChild(el('div','g',(ext?'↗ Appli externe · référent : ':'Référent : ')+a.gestion));
     l.appendChild(i); l.appendChild(b); g.appendChild(l);
   });
@@ -95,7 +98,7 @@ window.addEventListener('pageshow',function(e){if(e.persisted)charger();});
 <!-- Mise à jour : comparer APP_VERSION à version.json (à incrémenter ensemble à chaque publication) -->
 <script>
 (function(){
-  var APP_VERSION='1.5';
+  var APP_VERSION='1.6';
   function recharger(v){ location.replace(location.pathname+'?v='+encodeURIComponent(v||Date.now())+location.hash); }
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('.sar-maj'); if(!a) return; e.preventDefault(); recharger(); });
   function verifier(){

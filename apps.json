@@ -1,5 +1,5 @@
 {
-  "_aide": "Pour ajouter une appli : copier un bloc ci-dessous, changer les champs. 'url' = nom du dépôt GitHub entre deux /. 'actif': false masque l'appli sans la supprimer. Appli hébergée ailleurs : mettre l'adresse complète (https://…) dans 'url' et 'icone', et 'gestion' = nom du référent (affiché sur la tuile).",
+  "_aide": "Pour ajouter une appli : copier un bloc ci-dessous, changer les champs. 'url' = nom du dépôt GitHub entre deux /. 'actif': false masque l'appli sans la supprimer. Appli hébergée ailleurs : mettre l'adresse complète (https://…) dans 'url' et 'icone', et 'gestion' = nom du référent (affiché sur la tuile). 'beta': true affiche l'étiquette rouge « BÊTA – ne pas utiliser ».",
   "apps": [
     {
       "id": "infectio-rea",
@@ -39,6 +39,17 @@
       "url": "/protocoles-nar/",
       "icone": "/protocoles-nar/icone-192.png",
       "gestion": "Grégoire Cane",
+      "actif": true
+    },
+    {
+      "id": "eer",
+      "nom": "EER",
+      "description": "Prescription et guide d'épuration extra-rénale",
+      "categorie": "Réanimation",
+      "url": "/eer/",
+      "icone": "/eer/icon-192.png",
+      "gestion": "Ilies Mesli",
+      "beta": true,
       "actif": true
     }
   ]
