@@ -33,8 +33,8 @@
       "nom": "Protocoles NAR",
       "description": "Protocoles médicaux de neuro-anesthésie-réanimation",
       "categorie": "Neuro-réanimation",
-      "url": "https://g-cane.github.io/Protocoles-NAR/",
-      "icone": "https://g-cane.github.io/Protocoles-NAR/icone-192.png",
+      "url": "/protocoles-nar/",
+      "icone": "/protocoles-nar/icone-192.png",
       "gestion": "Grégoire Cane",
       "actif": true
     }
