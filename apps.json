@@ -12,9 +12,9 @@
     },
     {
       "id": "nutrition-rea",
-      "nom": "Nutrition en réanimation",
-      "description": "Calculs et protocole de nutrition en réanimation",
-      "categorie": "Réanimation",
+      "nom": "Nutrition périop & réa",
+      "description": "Nutrition périopératoire et en réanimation : calculs et protocole",
+      "categorie": "Anesthésie-réanimation",
       "url": "/nutrition-rea/",
       "icone": "/nutrition-rea/icon-192.png",
       "actif": true
