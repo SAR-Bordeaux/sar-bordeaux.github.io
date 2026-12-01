@@ -49,7 +49,7 @@ footer{padding:14px 18px calc(env(safe-area-inset-bottom,0px) + 22px);color:var(
   <div class="install" id="install" hidden></div>
 </main>
 <footer>
-  Outils d'aide à la décision élaborés au sein du service. Ils ne remplacent ni le jugement clinique ni les protocoles institutionnels en vigueur. Ne saisir aucune donnée permettant d'identifier un patient.<br>Version 1.2 du 01/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a>
+  Outils d'aide à la décision élaborés au sein du service. Ils ne remplacent ni le jugement clinique ni les protocoles institutionnels en vigueur. Ne saisir aucune donnée permettant d'identifier un patient.<br>Version 1.3 du 01/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a>
 </footer>
 <script>
 // Liste de secours, utilisée seulement si apps.json ne peut pas être chargé.
@@ -57,8 +57,7 @@ var SECOURS=[
  {nom:"Infectio Réa",description:"Anti-infectieux, germes, antibiogramme",categorie:"Réanimation",url:"/infectio-rea/",icone:"/infectio-rea/icon-192.png",actif:true},
  {nom:"Nutrition périop & réa",description:"Nutrition périopératoire et en réanimation : calculs et protocole",categorie:"Anesthésie-réanimation",url:"/nutrition-periop-rea/",icone:"/nutrition-periop-rea/icon-192.png",actif:true},
  {nom:"Anticancéreux et chirurgie",description:"Gestion périopératoire des traitements anticancéreux : délais d'arrêt et de reprise, bilan",categorie:"Anesthésie",url:"/onco-chirurgie/",icone:"/onco-chirurgie/icon-192.png",actif:true},
- {nom:"Protocoles NAR",description:"Protocoles médicaux de neuro-anesthésie-réanimation",categorie:"Neuro-réanimation",url:"https://g-cane.github.io/Protocoles-NAR/",icone:"https://g-cane.github.io/Protocoles-NAR/icone-192.png",gestion:"Grégoire Cane",actif:true},
- {nom:"Planning NAR",description:"Planning de neuro-anesthésie-réanimation",categorie:"Neuro-réanimation",url:"https://goyo133.github.io/planning-nar/",icone:"https://goyo133.github.io/planning-nar/icons/icone-192.png",gestion:"Eric Verchere",actif:true}
+ {nom:"Protocoles NAR",description:"Protocoles médicaux de neuro-anesthésie-réanimation",categorie:"Neuro-réanimation",url:"https://g-cane.github.io/Protocoles-NAR/",icone:"https://g-cane.github.io/Protocoles-NAR/icone-192.png",gestion:"Grégoire Cane",actif:true}
 ];
 function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;}
 function render(apps){
@@ -96,7 +95,7 @@ window.addEventListener('pageshow',function(e){if(e.persisted)charger();});
 <!-- Mise à jour : comparer APP_VERSION à version.json (à incrémenter ensemble à chaque publication) -->
 <script>
 (function(){
-  var APP_VERSION='1.2';
+  var APP_VERSION='1.3';
   function recharger(v){ location.replace(location.pathname+'?v='+encodeURIComponent(v||Date.now())+location.hash); }
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('.sar-maj'); if(!a) return; e.preventDefault(); recharger(); });
   function verifier(){

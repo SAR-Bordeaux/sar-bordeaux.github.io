@@ -37,16 +37,6 @@
       "icone": "https://g-cane.github.io/Protocoles-NAR/icone-192.png",
       "gestion": "Grégoire Cane",
       "actif": true
-    },
-    {
-      "id": "planning-nar",
-      "nom": "Planning NAR",
-      "description": "Planning de neuro-anesthésie-réanimation",
-      "categorie": "Neuro-réanimation",
-      "url": "https://goyo133.github.io/planning-nar/",
-      "icone": "https://goyo133.github.io/planning-nar/icons/icone-192.png",
-      "gestion": "Eric Verchere",
-      "actif": true
     }
   ]
 }
