@@ -1,5 +1,5 @@
 {
-  "_aide": "Pour ajouter une appli : copier un bloc ci-dessous, changer les champs. 'url' = nom du dépôt GitHub entre deux /. 'actif': false masque l'appli sans la supprimer.",
+  "_aide": "Pour ajouter une appli : copier un bloc ci-dessous, changer les champs. 'url' = nom du dépôt GitHub entre deux /. 'actif': false masque l'appli sans la supprimer. Appli hébergée ailleurs : mettre l'adresse complète (https://…) dans 'url' et 'icone', et 'gestion' = nom du responsable.",
   "apps": [
     {
       "id": "infectio-rea",
@@ -26,6 +26,26 @@
       "categorie": "Anesthésie",
       "url": "/onco-chirurgie/",
       "icone": "/onco-chirurgie/icon-192.png",
+      "actif": true
+    },
+    {
+      "id": "protocoles-nar",
+      "nom": "Protocoles NAR",
+      "description": "Protocoles médicaux de neuro-anesthésie-réanimation",
+      "categorie": "Neuro-réanimation",
+      "url": "https://g-cane.github.io/Protocoles-NAR/",
+      "icone": "https://g-cane.github.io/Protocoles-NAR/icone-192.png",
+      "gestion": "Grégoire Cane",
+      "actif": true
+    },
+    {
+      "id": "planning-nar",
+      "nom": "Planning NAR",
+      "description": "Planning de neuro-anesthésie-réanimation",
+      "categorie": "Neuro-réanimation",
+      "url": "https://goyo133.github.io/planning-nar/",
+      "icone": "https://goyo133.github.io/planning-nar/icons/icone-192.png",
+      "gestion": "Eric Verchere",
       "actif": true
     }
   ]
