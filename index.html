@@ -73,10 +73,20 @@ function render(apps){
     l.appendChild(i); l.appendChild(b); g.appendChild(l);
   });
 }
+// Hors ligne : installe aussi le mode hors ligne de chaque appli interne du portail,
+// pour qu'elles fonctionnent sans réseau même si on ne les a jamais ouvertes.
+function preparerHorsLigne(apps){
+  if(!('serviceWorker' in navigator)) return;
+  apps.forEach(function(a){
+    if(a.actif===false||/^https?:/.test(a.url)) return;
+    var base=a.url.split('?')[0]; if(base.slice(-1)!=='/') return;
+    navigator.serviceWorker.register(base+'sw.js',{scope:base}).catch(function(){});
+  });
+}
 function charger(){
   fetch('apps.json?ts='+Date.now(),{cache:'no-store'})
    .then(function(r){if(!r.ok)throw 0;return r.json();})
-   .then(function(j){render(j.apps||[]);document.getElementById('msg').hidden=true;})
+   .then(function(j){render(j.apps||[]);preparerHorsLigne(j.apps||[]);document.getElementById('msg').hidden=true;})
    .catch(function(){render(SECOURS);var m=document.getElementById('msg');m.textContent='Liste hors ligne affichée (pas de connexion).';m.hidden=false;});
 }
 render(SECOURS); charger();
@@ -116,5 +126,6 @@ window.addEventListener('pageshow',function(e){if(e.persisted)charger();});
   verifier(); document.addEventListener('visibilitychange',function(){ if(!document.hidden) verifier(); });
 })();
 </script>
+<script>/* Mode hors ligne */ if('serviceWorker' in navigator){ window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }</script>
 </body>
 </html>
