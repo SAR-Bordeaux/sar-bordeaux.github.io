@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<script>/* Thème clair/sombre/auto commun aux applis SAR Bordeaux (clé sar_theme) */(function(){try{var t=localStorage.getItem("sar_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SAR Bordeaux — Applications</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -13,8 +14,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="SAR Bordeaux">
 <style>
-:root{--bg:#F4F6F8;--card:#fff;--ink:#13212B;--muted:#5B6873;--line:#DCE3E8;--pri:#13293D;--acc:#2F6FA8}
-@media (prefers-color-scheme:dark){:root{--bg:#0E151B;--card:#17212A;--ink:#E4EAEE;--muted:#9AA8B2;--line:#2A3742;--pri:#0A1622;--acc:#7DB3DE}}
+:root{--bg:#F4F6F8;--card:#fff;--ink:#13212B;--muted:#5B6873;--line:#DCE3E8;--pri:#13293D;--acc:#2F6FA8;color-scheme:light dark}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--bg:#0E151B;--card:#17212A;--ink:#E4EAEE;--muted:#9AA8B2;--line:#2A3742;--pri:#0A1622;--acc:#7DB3DE;} }
+:root[data-theme="dark"]{--bg:#0E151B;--card:#17212A;--ink:#E4EAEE;--muted:#9AA8B2;--line:#2A3742;--pri:#0A1622;--acc:#7DB3DE;}
+footer a{color:var(--acc)}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
@@ -51,7 +54,7 @@ footer{padding:14px 18px calc(env(safe-area-inset-bottom,0px) + 22px);color:var(
   <div class="install" id="install" hidden></div>
 </main>
 <footer>
-  Outils d'aide à la décision élaborés au sein du service. Ils ne remplacent ni le jugement clinique ni les protocoles institutionnels en vigueur. Ne saisir aucune donnée permettant d'identifier un patient.<br>Version 1.6 du 01/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a>
+  Outils d'aide à la décision élaborés au sein du service. Ils ne remplacent ni le jugement clinique ni les protocoles institutionnels en vigueur. Ne saisir aucune donnée permettant d'identifier un patient.<br>Version 1.7 du 15/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a> · <a href="#" class="sar-theme">🌓 Thème : Auto</a>
 </footer>
 <script>
 // Liste de secours, utilisée seulement si apps.json ne peut pas être chargé.
@@ -108,7 +111,7 @@ window.addEventListener('pageshow',function(e){if(e.persisted)charger();});
 <!-- Mise à jour : comparer APP_VERSION à version.json (à incrémenter ensemble à chaque publication) -->
 <script>
 (function(){
-  var APP_VERSION='1.6';
+  var APP_VERSION='1.7';
   function recharger(v){ location.replace(location.pathname+'?v='+encodeURIComponent(v||Date.now())+location.hash); }
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('.sar-maj'); if(!a) return; e.preventDefault(); recharger(); });
   function verifier(){
@@ -127,5 +130,26 @@ window.addEventListener('pageshow',function(e){if(e.persisted)charger();});
 })();
 </script>
 <script>/* Mode hors ligne */ if('serviceWorker' in navigator){ window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }</script>
+<!-- Sélecteur de thème (auto → clair → sombre), mémorisé pour toutes les applis du portail -->
+<script>
+(function(){
+  var L={auto:'Auto',light:'Clair',dark:'Sombre'}, I={auto:'🌓',light:'☀️',dark:'🌙'};
+  function cur(){ try{ var t=localStorage.getItem('sar_theme'); return (t==='light'||t==='dark')?t:'auto'; }catch(e){ return 'auto'; } }
+  function label(){ var t=cur(), s=I[t]+' Thème : '+L[t];
+    document.querySelectorAll('.sar-theme').forEach(function(a){ if(a.textContent!==s){ a.textContent=s; a.title='Changer de thème : auto (selon le téléphone) → clair → sombre'; } }); }
+  function apply(t){ var d=document.documentElement; if(t==='auto') d.removeAttribute('data-theme'); else d.setAttribute('data-theme',t);
+    try{ if(t==='auto') localStorage.removeItem('sar_theme'); else localStorage.setItem('sar_theme',t); }catch(e){}
+    label(); }
+  function init(){
+    document.querySelectorAll('.sar-maj, #forceupd').forEach(function(m){ var p=m.parentNode; if(!p || p.querySelector('.sar-theme')) return;
+      var a=document.createElement('a'); a.href='#'; a.className='sar-theme'; p.insertBefore(a,m.nextSibling); p.insertBefore(document.createTextNode(' · '),a); });
+    label();
+    try{ new MutationObserver(function(){ label(); }).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+  }
+  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('.sar-theme'); if(!a) return; e.preventDefault(); var t=cur(); apply(t==='auto'?'light':t==='light'?'dark':'auto'); });
+  window.addEventListener('storage',function(e){ if(e.key==='sar_theme') apply(cur()); });
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
+</script>
 </body>
 </html>

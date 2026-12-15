@@ -2,7 +2,7 @@
    Réseau d'abord (contenu toujours à jour quand le réseau répond), cache en secours.
    Ne touche qu'aux caches de cette appli (préfixe portail-). */
 const APP = 'portail';
-const CACHE = APP + '-d553bcb-off1';
+const CACHE = APP + '-79ab029-off1';
 const SCOPE = new URL(self.registration.scope).pathname;
 const PRECACHE = ["", "apple-touch-icon.png", "apps.json", "favicon-32.png", "icon-192.png", "icon-512.png", "index.html", "manifest.webmanifest"];
 const OWN_ONLY = true;          // portail : ne gérer que ses propres fichiers
@@ -12,18 +12,8 @@ const TIMEOUT_MS = 4000;
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(PRECACHE.map(f =>
     fetch(new Request(SCOPE + f, {cache: 'reload'})).then(r => r.ok && c.put(SCOPE + f, r)).catch(() => {})
-  ))).then(() => OWN_ONLY && cacheTileIcons()).then(() => self.skipWaiting()));
+  ))).then(() => self.skipWaiting()));
 });
-// Portail : met aussi en cache les icônes des tuiles (lues dans apps.json).
-async function cacheTileIcons() {
-  try {
-    const j = await (await fetch(SCOPE + 'apps.json', {cache: 'reload'})).json();
-    const c = await caches.open(CACHE);
-    await Promise.all((j.apps || []).filter(a => a.icone).map(a =>
-      fetch(new Request(new URL(a.icone, self.location).href, {mode: /^https?:/.test(a.icone) ? 'no-cors' : 'same-origin'}))
-        .then(r => (r.ok || r.type === 'opaque') && c.put(new URL(a.icone, self.location).href, r)).catch(() => {})));
-  } catch (e) {}
-}
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith(APP + '-') && k !== CACHE).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
@@ -60,7 +50,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const u = new URL(req.url);
   if (u.origin === location.origin) {
-    if (!ownPath(u.pathname) && !(OWN_ONLY && req.destination === 'image')) return; // pas à nous : réseau normal (sauf icônes des tuiles)
+    if (!ownPath(u.pathname)) return;                 // pas à nous : réseau normal
     if (u.pathname.endsWith('/version.json')) return; // contrôle de mise à jour : toujours réseau
     e.respondWith(LAZY.test(u.pathname) ? cacheFirst(req) : networkFirst(req));
   } else if (!OWN_ONLY && /fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) {
